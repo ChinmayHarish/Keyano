@@ -1,0 +1,147 @@
+/* Mobile Optimization Styles (Restored) */
+
+/* 1. Portrait Auto-Rotation (Force Landscape) */
+@media screen and (orientation: portrait) and (max-width: 900px) and (hover: none) and (pointer: coarse) {
+    .app-container {
+        /* Swap dimensions: Width becomes Height, Height becomes Width of device */
+        width: 100vh;
+        height: 100vw;
+        position: absolute;
+        bottom: 0px;
+        left: 0px;
+        transform-origin: bottom left;
+        transform: rotate(90deg);
+        overflow: hidden;
+        display: flex !important;
+        background-color: var(--bg-color);
+        /* Ensure background covers */
+        z-index: 100;
+        padding: 0;
+        margin: 0;
+    }
+}
+
+/* 2. Landscape Layout Optimization (Mobile Landscape & Forced Rotation) */
+@media screen and (orientation: landscape) and (max-height: 600px),
+screen and (orientation: portrait) and (max-width: 900px) and (hover: none) and (pointer: coarse) {
+    .app-container {
+        padding: 0.5rem;
+        justify-content: flex-start;
+    }
+
+    header {
+        flex-direction: row !important;
+        gap: 1rem !important;
+        margin-bottom: 0.5rem;
+        width: 100%;
+        justify-content: space-between;
+        padding: 0 1rem;
+    }
+
+    .app-logo {
+        height: 40px;
+        /* Small logo for mobile */
+        margin-bottom: 0;
+        margin-top: 0;
+    }
+
+    .theme-selector {
+        margin-left: auto;
+    }
+
+    .loading {
+        font-size: 0.8rem;
+    }
+
+    /* Controls: Compact Horizontal Scroll */
+    .controls-panel {
+        margin-top: 0;
+        padding: 0.5rem;
+        gap: 0.5rem;
+        overflow-x: auto;
+        flex-direction: row;
+        width: 100%;
+        align-items: center;
+        justify-content: flex-start;
+        white-space: nowrap;
+    }
+
+    .controls-top-row {
+        gap: 1rem;
+        flex-wrap: nowrap;
+    }
+
+    .adsr-grid {
+        display: flex;
+        border-top: none;
+        padding-top: 0;
+        border-left: 1px solid rgba(255, 255, 255, 0.1);
+        padding-left: 1rem;
+        margin-left: 1rem;
+        gap: 1rem;
+    }
+
+    .control-group {
+        flex-shrink: 0;
+    }
+
+    .control-label {
+        font-size: 0.7rem;
+        margin-bottom: 2px;
+    }
+
+    input[type="range"] {
+        width: 80px !important;
+    }
+
+    .control-select {
+        padding: 4px 8px;
+        font-size: 0.8rem;
+    }
+
+    /* Piano: ensure scrolling/fitting */
+    .piano-container {
+        margin-top: 0.5rem;
+        padding: 10px;
+        padding-bottom: 20px;
+        width: 100%;
+        overflow-x: auto;
+        justify-content: flex-start;
+        display: flex;
+    }
+
+    .key.white {
+        height: 140px;
+        width: 40px;
+        min-width: 40px;
+    }
+
+    .key.black {
+        height: 85px;
+        width: 24px;
+        min-width: 24px;
+        margin: 0 -12px;
+    }
+
+    .note-name {
+        font-size: 16px;
+    }
+
+    .key.black .note-name {
+        font-size: 14px;
+    }
+
+    .connector-label {
+        font-size: 8px;
+        padding: 1px 4px;
+    }
+
+    .key-connector {
+        padding-bottom: 2px;
+    }
+
+    .tooltip-text {
+        bottom: 110%;
+        width: 200px;
+    }
+}

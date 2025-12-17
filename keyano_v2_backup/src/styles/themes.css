@@ -1,0 +1,88 @@
+/* Base Theme (Neon Dark) */
+[data-theme="neon"] {
+    --bg-color: #0d0d0d;
+    --surface-color: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --accent-primary: #00d4ff;
+    --accent-secondary: #9d4edd;
+    --key-white-bg: linear-gradient(to bottom, #ffffff 0%, #e0e0e0 100%);
+    --key-black-bg: linear-gradient(to bottom, #333333 0%, #000000 100%);
+    --key-active-shadow: 0 0 15px var(--accent-primary);
+    --control-bg: rgba(255, 255, 255, 0.05);
+    --tooltip-bg: #222;
+    --badge-bg: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="classic"] {
+    --bg-color: #2c2c2c;
+    /* Classic Dark grey */
+    --surface-color: #1f1f1f;
+    --text-primary: #e0e0e0;
+    --text-secondary: #aaaaaa;
+    --accent-primary: #d4af37;
+    /* Gold */
+    --accent-secondary: #c0c0c0;
+    /* Silver */
+    --key-white-bg: linear-gradient(to bottom, #fffff0 0%, #f0e68c 100%);
+    /* Ivoryish */
+    --key-black-bg: linear-gradient(to bottom, #222 0%, #000 100%);
+    --key-active-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    --control-bg: rgba(0, 0, 0, 0.2);
+    --tooltip-bg: #333;
+    --badge-bg: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="midnight"] {
+    --bg-color: #050510;
+    /* Very dark blue */
+    --surface-color: #0a0a20;
+    --text-primary: #e0e0ff;
+    --text-secondary: #8080a0;
+    --accent-primary: #7b2cbf;
+    /* Deep Purple */
+    --accent-secondary: #3a86ff;
+    /* Royal Blue */
+    --key-white-bg: linear-gradient(to bottom, #f0f0ff 0%, #ccccff 100%);
+    --key-black-bg: linear-gradient(to bottom, #101030 0%, #000020 100%);
+    --key-active-shadow: 0 0 15px #7b2cbf;
+    --control-bg: rgba(58, 134, 255, 0.1);
+    --tooltip-bg: #101025;
+    --badge-bg: rgba(123, 44, 191, 0.2);
+}
+
+[data-theme="ocean"] {
+    --bg-color: #001219;
+    /* Deep Teal/Black */
+    --surface-color: #00252e;
+    --text-primary: #e0faff;
+    --text-secondary: #4895ef;
+    --accent-primary: #4cc9f0;
+    /* Cyan */
+    --accent-secondary: #4361ee;
+    /* Blue */
+    --key-white-bg: linear-gradient(to bottom, #e0f7fa 0%, #b2ebf2 100%);
+    --key-black-bg: linear-gradient(to bottom, #003049 0%, #001219 100%);
+    --key-active-shadow: 0 0 15px #4cc9f0;
+    --control-bg: rgba(76, 201, 240, 0.1);
+    --tooltip-bg: #00252e;
+    --badge-bg: rgba(76, 201, 240, 0.2);
+}
+
+[data-theme="sunset"] {
+    --bg-color: #2d0006;
+    /* Deep Red/Brown */
+    --surface-color: #4a040e;
+    --text-primary: #ffdac1;
+    --text-secondary: #f7a072;
+    --accent-primary: #ff9e00;
+    /* Orange */
+    --accent-secondary: #ff006e;
+    /* Pink-Red */
+    --key-white-bg: linear-gradient(to bottom, #fff0f0 0%, #ffdac1 100%);
+    --key-black-bg: linear-gradient(to bottom, #300a0e 0%, #1a0002 100%);
+    --key-active-shadow: 0 0 15px #ff9e00;
+    --control-bg: rgba(255, 158, 0, 0.1);
+    --tooltip-bg: #4a040e;
+    --badge-bg: rgba(255, 158, 0, 0.2);
+}

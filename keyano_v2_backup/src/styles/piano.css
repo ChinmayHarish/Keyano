@@ -1,0 +1,245 @@
+.piano-container {
+    display: flex;
+    justify-content: center;
+    /* Centered! */
+    align-items: flex-start;
+    background: var(--surface-color);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    user-select: none;
+    overflow-x: auto;
+    /* Allow scroll if screen is too small */
+    margin-top: 2rem;
+    width: auto;
+    /* Not full width */
+    max-width: 100%;
+}
+
+.key {
+    position: relative;
+    border-radius: 0 0 5px 5px;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    z-index: 1;
+}
+
+.key.white {
+    width: 50px;
+    /* Fixed Width */
+    height: 200px;
+    /* Standard Height */
+    background: linear-gradient(to bottom, #ffffff 0%, #e0e0e0 100%);
+    border: 1px solid #000;
+    margin: 0 1px;
+    flex: none;
+    /* Do not grow */
+}
+
+.key.white:active,
+.key.white.active {
+    background: linear-gradient(to bottom, #e0e0e0 0%, #cccccc 100%);
+    transform: translateY(2px);
+    box-shadow: var(--key-active-glow);
+    z-index: 2;
+}
+
+.key.black {
+    width: 30px;
+    height: 120px;
+    background: linear-gradient(to bottom, #333333 0%, #000000 100%);
+    margin: 0 -15px;
+    /* Overlap white keys */
+    z-index: 10;
+    border: 1px solid #000;
+    border-bottom: 2px solid #555;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    position: relative;
+    /* Reset from absolute */
+    transform: none;
+    top: auto;
+}
+
+/* Positioning Black Keys (10 Keys) */
+/* Octave 1 */
+.key.black:nth-child(2) {
+    left: calc(1 * (100% / 15));
+}
+
+/* C# */
+.key.black:nth-child(4) {
+    left: calc(2 * (100% / 15));
+}
+
+/* D# */
+.key.black:nth-child(7) {
+    left: calc(4 * (100% / 15));
+}
+
+/* F# */
+.key.black:nth-child(9) {
+    left: calc(5 * (100% / 15));
+}
+
+/* G# */
+.key.black:nth-child(11) {
+    left: calc(6 * (100% / 15));
+}
+
+/* A# */
+
+/* Octave 2 */
+.key.black:nth-child(14) {
+    left: calc(8 * (100% / 15));
+}
+
+/* C# */
+.key.black:nth-child(16) {
+    left: calc(9 * (100% / 15));
+}
+
+/* D# */
+.key.black:nth-child(19) {
+    left: calc(11 * (100% / 15));
+}
+
+/* F# */
+.key.black:nth-child(21) {
+    left: calc(12 * (100% / 15));
+}
+
+/* G# */
+.key.black:nth-child(23) {
+    left: calc(13 * (100% / 15));
+}
+
+/* A# */
+
+.key.black:active,
+.key.black.active {
+    background: linear-gradient(to bottom, #111111 0%, #000000 100%);
+    transform: translateY(2px);
+    box-shadow: var(--key-active-glow);
+    border-bottom: 1px solid #333;
+}
+
+.key-labels {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    pointer-events: none;
+    gap: 2px;
+}
+
+.note-name {
+    font-family: var(--font-cursive);
+    font-weight: 700;
+    font-size: 24px;
+    /* Increased size */
+    color: #000;
+    /* Pure black for white keys */
+    text-shadow: none;
+    /* Removed shadow for clarity */
+}
+
+.key-shortcut {
+    font-size: 10px;
+    color: #999;
+    text-transform: uppercase;
+}
+
+.key.black .note-name {
+    color: #fff;
+    /* Pure white for black keys */
+    font-size: 18px;
+    /* Slightly larger */
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    /* Stronger shadow for contrast */
+}
+
+.key.black .key-shortcut {
+    color: #777;
+}
+
+.key.black .key-labels {
+    bottom: 8px;
+}
+
+/* External Connector Styles */
+.key-connector {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    z-index: 10;
+    height: 100%;
+    /* Spans mostly full key height to bottom */
+    justify-content: flex-end;
+    padding-bottom: 5px;
+    /* Badge offset from absolute bottom */
+}
+
+/* Vertical Dotted Line */
+.connector-line {
+    width: 1px;
+    flex-grow: 1;
+    /* Stretch to fill space between note name and badge */
+    border-left: 2px dotted rgba(128, 128, 128, 0.5);
+    margin-bottom: 2px;
+    min-height: 20px;
+}
+
+/* Badge (Computer Key Label) */
+.connector-label {
+    font-size: 11px;
+    /* Larger font */
+    font-weight: 800;
+    /* Extra bold */
+    text-transform: uppercase;
+    background: #fff;
+    /* White background for white keys label */
+    padding: 3px 7px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    color: #000;
+    /* Black text */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.key.black .connector-line {
+    border-left-color: rgba(255, 255, 255, 0.5);
+    /* More visible line */
+}
+
+.key.black .connector-label {
+    color: #fff;
+    background: #333;
+    /* Dark background for black keys label */
+    border-color: #555;
+}
+
+/* Adjust key labels container to be higher up to make room for connector? 
+   Actually, users want note name -> dotted line -> badge at bottom.
+   Let's position note name higher.
+*/
+/* Adjust key labels container */
+.key-labels {
+    position: absolute;
+    top: 55%;
+    /* Moved slightly up */
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+}

@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+@import './themes.css';
+
+:root {
+    --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-cursive: 'Dancing Script', cursive;
+    --transition-speed: 0.1s;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    /* Prevent scrolling on mobile if possible */
+}
+
+.app-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Center horizontally */
+    justify-content: center;
+    /* Center vertically (optional, or flex-start) */
+    padding: 2rem;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at center, var(--surface-color) 0%, var(--bg-color) 100%);
+    transition: background 0.3s ease;
+}
+
+/* Logo Styles */
+.app-logo {
+    height: 60px;
+    /* Small logo */
+    width: auto;
+    object-fit: contain;
+    margin: 1rem auto 2rem auto;
+    display: block;
+    /* Transparent PNG - No blend mode needed */
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+}
+
+/* For Light Themes - Invert White text to Black */
+[data-theme="classic"] .app-logo {
+    filter: invert(1) drop-shadow(0 0 5px rgba(0, 0, 0, 0.2));
+}
+
+/* Sunrise is also light-ish? Let's check brightness.
+   Sunset theme is dark red/brown bg, so screen mode is fine.
+*/
