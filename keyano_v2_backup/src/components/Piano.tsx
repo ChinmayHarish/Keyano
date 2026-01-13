@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo } from 'react';
 import Key from './Key';
 import '../styles/piano.css';
 
@@ -23,9 +23,7 @@ interface KeyDef {
 const CARNATIC_NOTES = ['Sa', 'ri', 'Ri', 'ga', 'Ga', 'Ma', 'ma', 'Pa', 'da', 'Da', 'ni', 'Ni'];
 
 const Piano: React.FC<PianoProps> = ({ playNote, stopNote, activeNotes = [], baseOctave }) => {
-    const [keys, setKeys] = useState<KeyDef[]>([]);
-
-    useEffect(() => {
+    const keys = useMemo(() => {
         const generatedKeys: KeyDef[] = [];
         const octaves = [baseOctave, baseOctave + 1];
 
@@ -65,8 +63,6 @@ const Piano: React.FC<PianoProps> = ({ playNote, stopNote, activeNotes = [], bas
             // For now, let's map what is explicitly defined and maybe a few safe guesses.
         };
 
-        let flatIndex = 0;
-
         octaves.forEach((octave, octaveIndex) => {
             NOTES.forEach((note, noteIndex) => {
                 const fullNote = `${note}${octave}`;
@@ -82,13 +78,12 @@ const Piano: React.FC<PianoProps> = ({ playNote, stopNote, activeNotes = [], bas
                     label: label,
                     noteLabel: noteName
                 });
-                flatIndex++;
             });
         });
         // Add C of next octave
         generatedKeys.push({ note: `C${baseOctave + 2}`, type: 'white', label: '', noteLabel: 'Sa' });
 
-        setKeys(generatedKeys);
+        return generatedKeys;
     }, [baseOctave]);
 
     return (
