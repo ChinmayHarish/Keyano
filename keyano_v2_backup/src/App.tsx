@@ -113,6 +113,7 @@ function App() {
     // Safe wrapper for updateControl to match type signature
     const handleUpdateControl = (key: string, value: number | string) => {
         // We know the keys are valid from Controls component
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         updateControl(key as any, value);
     };
 

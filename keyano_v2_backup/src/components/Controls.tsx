@@ -17,20 +17,25 @@ interface ControlsProps {
     setBaseOctave: (octave: number) => void;
 }
 
+// Helper component for uniform tooltip rendering
+const Tooltip = ({ text }: { text: string }) => (
+    <span
+        className="tooltip-container"
+        tabIndex={0}
+        role="img"
+        aria-label={text}
+    >
+        <span className="tooltip-icon" aria-hidden="true">i</span>
+        <span className="tooltip-text" aria-hidden="true">{text}</span>
+    </span>
+);
+
 const Controls: React.FC<ControlsProps> = ({
     controls,
     updateControl,
     baseOctave,
     setBaseOctave
 }) => {
-    // Helper component for uniform tooltip rendering
-    const Tooltip = ({ text }: { text: string }) => (
-        <div className="tooltip-container">
-            <span className="tooltip-icon">i</span>
-            <span className="tooltip-text">{text}</span>
-        </div>
-    );
-
     return (
         <div className="controls-panel">
             <div className="controls-top-row">

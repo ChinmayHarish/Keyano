@@ -42,11 +42,15 @@ export const useAudio = () => {
         newSynth.volume.value = controls.volume;
 
         synth.current = newSynth;
-        setIsLoaded(true);
+
+        // Mark as loaded
+        const timer = setTimeout(() => setIsLoaded(true), 0);
 
         return () => {
             newSynth.dispose();
+            clearTimeout(timer);
         };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []); // Run once on mount, updates handled via setters
 
     // Update params when controls change
