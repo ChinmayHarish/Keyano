@@ -129,8 +129,9 @@ function App() {
                 {!isLoaded && <div className="loading">Loading Audio Engine...</div>}
 
                 <div className="theme-selector">
-                    <label style={{ marginRight: '10px', color: 'var(--text-secondary)' }}>Theme:</label>
+                    <label htmlFor="theme-select" style={{ marginRight: '10px', color: 'var(--text-secondary)' }}>Theme:</label>
                     <select
+                        id="theme-select"
                         value={theme}
                         onChange={(e) => setTheme(e.target.value)}
                         style={{
