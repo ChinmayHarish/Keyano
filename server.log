@@ -1,0 +1,9 @@
+
+> keyano@0.0.0 dev /app/keyano_v2_backup
+> vite --host --port 3000
+
+
+  VITE v7.3.1  ready in 228 ms
+
+  ➜  Local:   http://localhost:3000/
+  ➜  Network: http://192.168.0.2:3000/
