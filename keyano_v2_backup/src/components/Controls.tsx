@@ -1,5 +1,6 @@
 import React from 'react';
 import type { WaveformType } from '../hooks/useAudio';
+import { Tooltip } from './Tooltip';
 import '../styles/controls.css';
 import '../styles/tooltips.css';
 
@@ -23,14 +24,6 @@ const Controls: React.FC<ControlsProps> = ({
     baseOctave,
     setBaseOctave
 }) => {
-    // Helper component for uniform tooltip rendering
-    const Tooltip = ({ text }: { text: string }) => (
-        <div className="tooltip-container">
-            <span className="tooltip-icon">i</span>
-            <span className="tooltip-text">{text}</span>
-        </div>
-    );
-
     return (
         <div className="controls-panel">
             <div className="controls-top-row">
@@ -38,7 +31,10 @@ const Controls: React.FC<ControlsProps> = ({
                 <div className="control-group">
                     <label className="control-label">
                         Waveform
-                        <Tooltip text="Waveform shapes the character of the sound. Sine: Smooth (flute). Square: Hollow (clarinet). Sawtooth: Bright (brass). Triangle: Soft." />
+                        <Tooltip
+                            text="Waveform shapes the character of the sound. Sine: Smooth (flute). Square: Hollow (clarinet). Sawtooth: Bright (brass). Triangle: Soft."
+                            label="Info about Waveform"
+                        />
                     </label>
                     <select
                         className="control-select"
@@ -56,7 +52,10 @@ const Controls: React.FC<ControlsProps> = ({
                 <div className="control-group">
                     <label className="control-label">
                         Octave ({baseOctave})
-                        <Tooltip text="Octave sets the pitch range. Lower (1-3): Deep bass. Middle (4-5): Standard. Higher (6-8): Bright treble." />
+                        <Tooltip
+                            text="Octave sets the pitch range. Lower (1-3): Deep bass. Middle (4-5): Standard. Higher (6-8): Bright treble."
+                            label="Info about Octave"
+                        />
                     </label>
                     <div className="octave-buttons">
                         <button
@@ -82,7 +81,10 @@ const Controls: React.FC<ControlsProps> = ({
                 <div className="control-group">
                     <label className="control-label">
                         Volume ({Math.round(controls.volume)})
-                        <Tooltip text="Volume controls loudness. Slide left for quieter, right for louder. 0 dB is max." />
+                        <Tooltip
+                            text="Volume controls loudness. Slide left for quieter, right for louder. 0 dB is max."
+                            label="Info about Volume"
+                        />
                     </label>
                     <input
                         type="range"
@@ -99,7 +101,10 @@ const Controls: React.FC<ControlsProps> = ({
                 <div className="control-group">
                     <label className="control-label">
                         Attack
-                        <Tooltip text="Attack is how fast sound reaches full volume. Low: Instant (percussive). High: Slow fade-in (strings)." />
+                        <Tooltip
+                            text="Attack is how fast sound reaches full volume. Low: Instant (percussive). High: Slow fade-in (strings)."
+                            label="Info about Attack"
+                        />
                     </label>
                     <input
                         type="range"
@@ -110,7 +115,10 @@ const Controls: React.FC<ControlsProps> = ({
                 <div className="control-group">
                     <label className="control-label">
                         Decay
-                        <Tooltip text="Decay is how fast sound drops to sustain level. Low: Stays loud. High: Quickly softens." />
+                        <Tooltip
+                            text="Decay is how fast sound drops to sustain level. Low: Stays loud. High: Quickly softens."
+                            label="Info about Decay"
+                        />
                     </label>
                     <input
                         type="range"
@@ -121,7 +129,10 @@ const Controls: React.FC<ControlsProps> = ({
                 <div className="control-group">
                     <label className="control-label">
                         Sustain
-                        <Tooltip text="Sustain is volume level while holding a key. Low: Fades to quiet. High: Stays loud." />
+                        <Tooltip
+                            text="Sustain is volume level while holding a key. Low: Fades to quiet. High: Stays loud."
+                            label="Info about Sustain"
+                        />
                     </label>
                     <input
                         type="range"
@@ -132,7 +143,10 @@ const Controls: React.FC<ControlsProps> = ({
                 <div className="control-group">
                     <label className="control-label">
                         Release
-                        <Tooltip text="Release is how long sound fades after releasing key. Low: Stops immediately. High: Gradual fade-out." />
+                        <Tooltip
+                            text="Release is how long sound fades after releasing key. Low: Stops immediately. High: Gradual fade-out."
+                            label="Info about Release"
+                        />
                     </label>
                     <input
                         type="range"

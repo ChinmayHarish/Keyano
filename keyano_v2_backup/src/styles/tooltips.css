@@ -21,11 +21,16 @@
     font-family: sans-serif;
     transition: all 0.2s;
     background: rgba(0, 0, 0, 0.2);
+    padding: 0;
+    cursor: pointer;
 }
 
-.tooltip-container:hover .tooltip-icon {
+.tooltip-container:hover .tooltip-icon,
+.tooltip-icon:focus-visible {
     background: var(--accent-secondary);
     color: var(--text-primary);
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
 }
 
 .tooltip-text {
@@ -53,7 +58,8 @@
     pointer-events: none;
 }
 
-.tooltip-container:hover .tooltip-text {
+.tooltip-container:hover .tooltip-text,
+.tooltip-container:focus-within .tooltip-text {
     visibility: visible;
     opacity: 1;
 }
