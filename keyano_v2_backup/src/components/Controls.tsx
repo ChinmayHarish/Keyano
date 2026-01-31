@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useId } from 'react';
 import type { WaveformType } from '../hooks/useAudio';
+import Tooltip from './Tooltip';
 import '../styles/controls.css';
 import '../styles/tooltips.css';
 
@@ -23,24 +24,25 @@ const Controls: React.FC<ControlsProps> = ({
     baseOctave,
     setBaseOctave
 }) => {
-    // Helper component for uniform tooltip rendering
-    const Tooltip = ({ text }: { text: string }) => (
-        <div className="tooltip-container">
-            <span className="tooltip-icon">i</span>
-            <span className="tooltip-text">{text}</span>
-        </div>
-    );
+    const id = useId();
+    const waveformId = `${id}-waveform`;
+    const volumeId = `${id}-volume`;
+    const attackId = `${id}-attack`;
+    const decayId = `${id}-decay`;
+    const sustainId = `${id}-sustain`;
+    const releaseId = `${id}-release`;
 
     return (
         <div className="controls-panel">
             <div className="controls-top-row">
                 {/* Waveform Selector */}
                 <div className="control-group">
-                    <label className="control-label">
+                    <label className="control-label" htmlFor={waveformId}>
                         Waveform
                         <Tooltip text="Waveform shapes the character of the sound. Sine: Smooth (flute). Square: Hollow (clarinet). Sawtooth: Bright (brass). Triangle: Soft." />
                     </label>
                     <select
+                        id={waveformId}
                         className="control-select"
                         value={controls.waveform}
                         onChange={(e) => updateControl('waveform', e.target.value)}
@@ -54,10 +56,10 @@ const Controls: React.FC<ControlsProps> = ({
 
                 {/* Octave Shifter */}
                 <div className="control-group">
-                    <label className="control-label">
+                    <span className="control-label">
                         Octave ({baseOctave})
                         <Tooltip text="Octave sets the pitch range. Lower (1-3): Deep bass. Middle (4-5): Standard. Higher (6-8): Bright treble." />
-                    </label>
+                    </span>
                     <div className="octave-buttons">
                         <button
                             className="btn-octave"
@@ -80,11 +82,12 @@ const Controls: React.FC<ControlsProps> = ({
 
                 {/* Volume */}
                 <div className="control-group">
-                    <label className="control-label">
+                    <label className="control-label" htmlFor={volumeId}>
                         Volume ({Math.round(controls.volume)})
                         <Tooltip text="Volume controls loudness. Slide left for quieter, right for louder. 0 dB is max." />
                     </label>
                     <input
+                        id={volumeId}
                         type="range"
                         min="-60"
                         max="0"
@@ -97,44 +100,48 @@ const Controls: React.FC<ControlsProps> = ({
 
             <div className="adsr-grid">
                 <div className="control-group">
-                    <label className="control-label">
+                    <label className="control-label" htmlFor={attackId}>
                         Attack
                         <Tooltip text="Attack is how fast sound reaches full volume. Low: Instant (percussive). High: Slow fade-in (strings)." />
                     </label>
                     <input
+                        id={attackId}
                         type="range"
                         min="0" max="2" step="0.01"
                         value={controls.attack} onChange={(e) => updateControl('attack', parseFloat(e.target.value))}
                     />
                 </div>
                 <div className="control-group">
-                    <label className="control-label">
+                    <label className="control-label" htmlFor={decayId}>
                         Decay
                         <Tooltip text="Decay is how fast sound drops to sustain level. Low: Stays loud. High: Quickly softens." />
                     </label>
                     <input
+                        id={decayId}
                         type="range"
                         min="0" max="2" step="0.01"
                         value={controls.decay} onChange={(e) => updateControl('decay', parseFloat(e.target.value))}
                     />
                 </div>
                 <div className="control-group">
-                    <label className="control-label">
+                    <label className="control-label" htmlFor={sustainId}>
                         Sustain
                         <Tooltip text="Sustain is volume level while holding a key. Low: Fades to quiet. High: Stays loud." />
                     </label>
                     <input
+                        id={sustainId}
                         type="range"
                         min="0" max="1" step="0.01"
                         value={controls.sustain} onChange={(e) => updateControl('sustain', parseFloat(e.target.value))}
                     />
                 </div>
                 <div className="control-group">
-                    <label className="control-label">
+                    <label className="control-label" htmlFor={releaseId}>
                         Release
                         <Tooltip text="Release is how long sound fades after releasing key. Low: Stops immediately. High: Gradual fade-out." />
                     </label>
                     <input
+                        id={releaseId}
                         type="range"
                         min="0" max="2" step="0.01"
                         value={controls.release} onChange={(e) => updateControl('release', parseFloat(e.target.value))}

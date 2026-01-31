@@ -23,7 +23,8 @@
     background: rgba(0, 0, 0, 0.2);
 }
 
-.tooltip-container:hover .tooltip-icon {
+.tooltip-container:hover .tooltip-icon,
+.tooltip-container:focus .tooltip-icon {
     background: var(--accent-secondary);
     color: var(--text-primary);
 }
@@ -53,7 +54,8 @@
     pointer-events: none;
 }
 
-.tooltip-container:hover .tooltip-text {
+.tooltip-container:hover .tooltip-text,
+.tooltip-container:focus .tooltip-text {
     visibility: visible;
     opacity: 1;
 }
