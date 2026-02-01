@@ -23,9 +23,18 @@
     background: rgba(0, 0, 0, 0.2);
 }
 
-.tooltip-container:hover .tooltip-icon {
+.tooltip-container:hover .tooltip-icon,
+.tooltip-container:focus .tooltip-icon {
     background: var(--accent-secondary);
     color: var(--text-primary);
+}
+
+.tooltip-container:focus {
+    outline: none;
+}
+
+.tooltip-container:focus .tooltip-icon {
+    box-shadow: 0 0 0 2px var(--bg-color), 0 0 0 4px var(--accent-secondary);
 }
 
 .tooltip-text {
@@ -53,7 +62,9 @@
     pointer-events: none;
 }
 
-.tooltip-container:hover .tooltip-text {
+.tooltip-container:hover .tooltip-text,
+.tooltip-container:focus .tooltip-text,
+.tooltip-container:focus-within .tooltip-text {
     visibility: visible;
     opacity: 1;
 }
