@@ -2,6 +2,7 @@ import React from 'react';
 import type { WaveformType } from '../hooks/useAudio';
 import '../styles/controls.css';
 import '../styles/tooltips.css';
+import Tooltip from './Tooltip';
 
 interface ControlsProps {
     controls: {
@@ -23,14 +24,6 @@ const Controls: React.FC<ControlsProps> = ({
     baseOctave,
     setBaseOctave
 }) => {
-    // Helper component for uniform tooltip rendering
-    const Tooltip = ({ text }: { text: string }) => (
-        <div className="tooltip-container">
-            <span className="tooltip-icon">i</span>
-            <span className="tooltip-text">{text}</span>
-        </div>
-    );
-
     return (
         <div className="controls-panel">
             <div className="controls-top-row">
