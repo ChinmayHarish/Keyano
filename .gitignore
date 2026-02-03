@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.log
+keyano_v2_backup/node_modules/
+keyano_v2_backup/dist/
