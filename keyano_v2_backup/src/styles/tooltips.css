@@ -23,9 +23,16 @@
     background: rgba(0, 0, 0, 0.2);
 }
 
-.tooltip-container:hover .tooltip-icon {
+.tooltip-container:hover .tooltip-icon,
+.tooltip-container:focus-within .tooltip-icon {
     background: var(--accent-secondary);
     color: var(--text-primary);
+}
+
+.tooltip-container:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+    border-radius: 50%;
 }
 
 .tooltip-text {
@@ -53,7 +60,8 @@
     pointer-events: none;
 }
 
-.tooltip-container:hover .tooltip-text {
+.tooltip-container:hover .tooltip-text,
+.tooltip-container:focus-within .tooltip-text {
     visibility: visible;
     opacity: 1;
 }
